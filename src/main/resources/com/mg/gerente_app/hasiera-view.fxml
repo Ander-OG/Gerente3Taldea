@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane stylesheets="@kikara.css"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mg.gerente_app.controller.HasieraController">
+
+    <!-- Goiko menua: logotipoa ezkerrean, saioa ixteko botoia eskuinean -->
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="goiko-barra">
+            <Label styleClass="logo-testua" text="Kikara" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#onIrtenClick" styleClass="botoi-bigarrena" text="Saioa itxi">
+                <graphic>
+                    <SVGPath content="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9" styleClass="ikonoa" />
+                </graphic>
+            </Button>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="8.0">
+            <Label fx:id="lblKaixo" styleClass="h1" text=" " />
+            <Label text="Saioa ondo hasi duzu." />
+        </VBox>
+    </center>
+</BorderPane>

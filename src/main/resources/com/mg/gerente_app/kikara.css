@@ -1,0 +1,215 @@
+/* =====================================================================
+   Kikara kafetegia - Estilo gida (V2) JavaFX-en
+   Koloreak (60-30-10):
+     Krema #FAF4EA (hondoa)        Oloa #F1E6D3 (txartelak)   Harea #E9D9BF (bereizleak)
+     Espresso #2B1A10 (testua)     Txigortua #6B5848 (oharrak) Ingerada #8C7765 (eremuen ertza)
+     Kanela #9A4F1E (botoi nagusia) Kanela iluna #7A3E17 (gainean/sakatuta)
+     Salbia #4F6B4C (arrakasta)    Granada #B3261E (erroreak)
+   Letrak: Fraunces (izenburuak), Inter (beste guztia). Tarteak 4 px-en multiploak.
+   ===================================================================== */
+
+.root {
+    -fx-background-color: #FAF4EA;
+    -fx-font-family: "Inter";
+    -fx-font-size: 16px;
+    /* JavaFX-en fokuaren kolore urdina kendu: geuk marrazten dugu */
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.label {
+    -fx-text-fill: #2B1A10;
+}
+
+/* ---------- Tipografia ---------- */
+.h1 {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 44px;
+    -fx-text-fill: #2B1A10;
+}
+
+.h2 {
+    -fx-font-family: "Fraunces SemiBold";
+    -fx-font-size: 30px;
+    -fx-text-fill: #2B1A10;
+}
+
+.oharra {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6B5848;
+}
+
+.etiketa {
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 16px;
+    -fx-text-fill: #2B1A10;
+}
+
+/* ---------- Logotipoa ---------- */
+.logoa {
+    -fx-background-color: #2B1A10;
+    -fx-background-radius: 999;
+    -fx-min-width: 96px;
+    -fx-min-height: 96px;
+    -fx-max-width: 96px;
+    -fx-max-height: 96px;
+    -fx-alignment: center;
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 24px;
+    -fx-text-fill: #FAF4EA;
+}
+
+.logo-testua {
+    -fx-font-family: "Fraunces";
+    -fx-font-weight: bold;
+    -fx-font-size: 28px;
+    -fx-text-fill: #2B1A10;
+}
+
+/* ---------- Txartela (Oloa, 12 px-eko erradioa) ---------- */
+.txartela {
+    -fx-background-color: #F1E6D3;
+    -fx-background-radius: 12;
+    -fx-padding: 32;
+}
+
+/* ---------- Goiko barra ---------- */
+.goiko-barra {
+    -fx-background-color: #F1E6D3;
+    -fx-border-color: transparent transparent #E9D9BF transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 16 32 16 32;
+}
+
+/* ---------- Formulario-eremuak (48 px, erradioa 8, ertza Ingerada) ---------- */
+.text-field,
+.password-field {
+    -fx-pref-height: 48px;
+    -fx-min-height: 48px;
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8;
+    -fx-border-color: #8C7765;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 0 12 0 12;
+    -fx-text-fill: #2B1A10;
+    -fx-prompt-text-fill: #6B5848;
+    -fx-highlight-fill: #E9D9BF;
+    -fx-highlight-text-fill: #2B1A10;
+}
+
+/* Fokua: 3 px-eko Espresso eraztuna, 2 px-eko tartearekin */
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: #8C7765, #2B1A10;
+    -fx-border-width: 1, 3;
+    -fx-border-insets: 0, -5;
+    -fx-border-radius: 8, 13;
+}
+
+/* Errorea: ertza Granada */
+.text-field.errorea,
+.password-field.errorea {
+    -fx-border-color: #B3261E;
+    -fx-border-width: 2;
+}
+
+.text-field.errorea:focused,
+.password-field.errorea:focused {
+    -fx-border-color: #B3261E, #2B1A10;
+    -fx-border-width: 2, 3;
+    -fx-border-insets: 0, -5;
+    -fx-border-radius: 8, 13;
+}
+
+/* ---------- Botoi nagusia (Kanela, pilula itxura) ---------- */
+.botoi-nagusia {
+    -fx-background-color: #9A4F1E;
+    -fx-background-radius: 999;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 16px;
+    -fx-min-height: 48px;
+    -fx-pref-height: 48px;
+    -fx-padding: 0 24 0 24;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+
+.botoi-nagusia:hover,
+.botoi-nagusia:pressed {
+    -fx-background-color: #7A3E17;
+}
+
+.botoi-nagusia:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: #E9D9BF;
+    -fx-text-fill: #6B5848;
+}
+
+.botoi-nagusia:focus-visible {
+    -fx-border-color: #2B1A10;
+    -fx-border-width: 3;
+    -fx-border-insets: -5;
+    -fx-border-radius: 999;
+}
+
+.botoi-nagusia .ikonoa {
+    -fx-stroke: #FFFFFF;
+}
+
+/* ---------- Bigarren mailako botoia (ertza Kanela) ---------- */
+.botoi-bigarrena {
+    -fx-background-color: #FAF4EA;
+    -fx-background-radius: 999;
+    -fx-border-color: #9A4F1E;
+    -fx-border-width: 2;
+    -fx-border-radius: 999;
+    -fx-text-fill: #9A4F1E;
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 16px;
+    -fx-min-height: 48px;
+    -fx-pref-height: 48px;
+    -fx-padding: 0 20 0 20;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+
+.botoi-bigarrena:hover {
+    -fx-background-color: #F1E6D3;
+}
+
+.botoi-bigarrena:pressed {
+    -fx-background-color: #E9D9BF;
+}
+
+.botoi-bigarrena:focus-visible {
+    -fx-border-color: #9A4F1E, #2B1A10;
+    -fx-border-width: 2, 3;
+    -fx-border-insets: 0, -5;
+    -fx-border-radius: 999, 999;
+}
+
+.botoi-bigarrena .ikonoa {
+    -fx-stroke: #9A4F1E;
+}
+
+/* ---------- Ikonoak (Lucide: 1,75 px-eko marra, ertz biribilduak) ---------- */
+.ikonoa {
+    -fx-fill: transparent;
+    -fx-stroke-width: 1.75;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* ---------- Errore-mezuak (ikonoa + testua, Granada) ---------- */
+.errore-testua .ikonoa {
+    -fx-stroke: #B3261E;
+}
+
+.errore-testua {
+    -fx-font-size: 14px;
+    -fx-text-fill: #B3261E;
+}
