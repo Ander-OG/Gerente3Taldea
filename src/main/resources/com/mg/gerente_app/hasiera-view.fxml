@@ -13,7 +13,6 @@
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.mg.gerente_app.controller.HasieraController">
 
-    <!-- Goiko menua: logotipoa ezkerrean, saioa ixteko botoia eskuinean -->
     <top>
         <HBox alignment="CENTER_LEFT" styleClass="goiko-barra">
             <Label styleClass="logo-testua" text="Kikara" />

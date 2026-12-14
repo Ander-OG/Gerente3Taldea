@@ -10,14 +10,11 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
 public class ApiZerbitzua {
-    // Api3Taldea-ren launchSettings.json-eko portua
     private static final String URL = "http://localhost:5299/api";
     private static final HttpClient bezeroa = HttpClient.newHttpClient();
     private static final Gson gson = new Gson();
 
-    // POST eskaera JSON gorputzarekin (adib: "/auth/login").
-    // APIak beti JSON bat itzultzen du (ondo zein gaizki joan), eta hori itzultzen dugu:
-    // "code" eremua begiratuta jakingo dugu ondo joan den ala ez.
+
     public static JsonObject post(String helbidea, String json) throws IOException, InterruptedException {
         HttpRequest eskaera = HttpRequest.newBuilder()
                 .uri(URI.create(URL + helbidea))
