@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -13,11 +15,13 @@
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.mg.gerente_app.controller.HasieraController">
 
-    <!-- Goiko menua: logotipoa ezkerrean, saioa ixteko botoia eskuinean -->
+    <!-- Goiko barra: logotipoa ezkerrean, saioko langilea eta "Saioa itxi" eskuinean -->
     <top>
-        <HBox alignment="CENTER_LEFT" styleClass="goiko-barra">
+        <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="goiko-barra">
             <Label styleClass="logo-testua" text="Kikara" />
+            <Label styleClass="oharra" text="· Gerentea" />
             <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblErabiltzailea" styleClass="etiketa" />
             <Button mnemonicParsing="false" onAction="#onIrtenClick" styleClass="botoi-bigarrena" text="Saioa itxi">
                 <graphic>
                     <SVGPath content="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9" styleClass="ikonoa" />
@@ -27,9 +31,33 @@
     </top>
 
     <center>
-        <VBox alignment="CENTER" spacing="8.0">
-            <Label fx:id="lblKaixo" styleClass="h1" text=" " />
-            <Label text="Saioa ondo hasi duzu." />
-        </VBox>
+        <ScrollPane fitToWidth="true" styleClass="korritzea">
+            <VBox spacing="24.0">
+                <padding>
+                    <Insets bottom="32.0" left="32.0" right="32.0" top="32.0" />
+                </padding>
+
+                <!-- Izenburua + "Langile berria" botoia -->
+                <HBox alignment="CENTER_LEFT" spacing="16.0">
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label styleClass="h1" text="Langileak" />
+                        <Label styleClass="oharra" text="Eman alta, aldatu edo kendu langileak, eta erabaki nork egin dezakeen login TPVn." wrapText="true" />
+                    </VBox>
+                    <Button mnemonicParsing="false" onAction="#onLangileBerriaClick" styleClass="botoi-nagusia" text="Langile berria">
+                        <graphic>
+                            <SVGPath content="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M13 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0 M19 8v6 M22 11h-6" styleClass="ikonoa" />
+                        </graphic>
+                    </Button>
+                </HBox>
+
+                <!-- APIko erroreak -->
+                <Label fx:id="lblErrorea" managed="false" styleClass="errore-testua" visible="false" wrapText="true" />
+
+                <!-- Langileen zerrenda: lerroak HasieraController-ek sortzen ditu -->
+                <VBox fx:id="langileZerrenda" styleClass="txartela" />
+
+                <Label styleClass="oharra" text="TPV login itzalita duten langileek ezin dute TPVn saioa hasi." wrapText="true" />
+            </VBox>
+        </ScrollPane>
     </center>
 </BorderPane>

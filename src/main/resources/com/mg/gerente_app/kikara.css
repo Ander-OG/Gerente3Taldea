@@ -213,3 +213,87 @@
     -fx-font-size: 14px;
     -fx-text-fill: #B3261E;
 }
+
+/* ---------- Langileen zerrenda ---------- */
+.langile-lerroa {
+    -fx-padding: 12 0 12 0;
+    -fx-border-color: transparent transparent #E9D9BF transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* Egoera txipak (kolorea + testua, inoiz ez kolorea bakarrik) */
+.txipa-ondo,
+.txipa-errorea {
+    -fx-background-radius: 999;
+    -fx-padding: 4 12 4 12;
+    -fx-font-size: 14px;
+}
+
+.txipa-ondo {
+    -fx-background-color: #E3EBDF;
+    -fx-text-fill: #4F6B4C;
+}
+
+.txipa-errorea {
+    -fx-background-color: #F6E0DE;
+    -fx-text-fill: #B3261E;
+}
+
+/* Baja emateko botoia (ertza Granada) */
+.botoi-arriskua {
+    -fx-background-color: #FAF4EA;
+    -fx-background-radius: 999;
+    -fx-border-color: #B3261E;
+    -fx-border-width: 2;
+    -fx-border-radius: 999;
+    -fx-text-fill: #B3261E;
+    -fx-font-family: "Inter SemiBold";
+    -fx-font-size: 16px;
+    -fx-min-height: 48px;
+    -fx-padding: 0 20 0 20;
+    -fx-cursor: hand;
+}
+
+.botoi-arriskua:hover {
+    -fx-background-color: #F6E0DE;
+}
+
+/* TPV login checkbox-a: markatuta dagoenean Salbia */
+.check-box {
+    -fx-font-size: 16px;
+    -fx-text-fill: #2B1A10;
+}
+
+.check-box .box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #8C7765;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 4;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #4F6B4C;
+    -fx-border-color: #4F6B4C;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #FFFFFF;
+}
+
+/* Rola aukeratzeko ComboBox-a, testu-eremuen itxura berarekin */
+.combo-box {
+    -fx-pref-height: 48px;
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8;
+    -fx-border-color: #8C7765;
+    -fx-border-radius: 8;
+}
+
+/* Korritze-panela: hondo krema, ertzik gabe */
+.korritzea,
+.korritzea > .viewport {
+    -fx-background-color: #FAF4EA;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
