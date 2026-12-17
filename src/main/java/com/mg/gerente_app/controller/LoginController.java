@@ -15,7 +15,6 @@ public class LoginController {
     @FXML private TextField txtIzena;
     @FXML private PasswordField txtPasahitza;
 
-    // Errore-mezuak: ikonoa + testua (estilo gida: kolorea ez doa inoiz bakarrik)
     @FXML private Label lblIzenaErrorea;
     @FXML private Label lblPasahitzaErrorea;
     @FXML private Label lblErrorea;
@@ -25,12 +24,10 @@ public class LoginController {
         String izena = txtIzena.getText().trim();
         String pasahitza = txtPasahitza.getText();
 
-        // Aurreko erroreak garbitu
         ezkutatu(lblIzenaErrorea, txtIzena);
         ezkutatu(lblPasahitzaErrorea, txtPasahitza);
         ezkutatu(lblErrorea, null);
 
-        // Front-eko balidazioa: errorea eremuaren azpian
         boolean zuzena = true;
         if (izena.isEmpty()) {
             erakutsi(lblIzenaErrorea, txtIzena, "Idatzi zure izena.");
@@ -40,6 +37,14 @@ public class LoginController {
             erakutsi(lblPasahitzaErrorea, txtPasahitza, "Idatzi zure pasahitza.");
             zuzena = false;
         }
+        if (!izena.isEmpty() && !izena.matches("^[a-zA-Z0-9]{3,20}$")) {
+            erakutsi(lblIzenaErrorea, txtIzena, "Izenak 3-20 letra edo zenbaki izan behar ditu.");
+            zuzena = false;
+        }
+        if (!pasahitza.isEmpty() && pasahitza.length() > 50) {
+            erakutsi(lblPasahitzaErrorea, txtPasahitza, "Pasahitza luzeegia da.");
+            zuzena = false;
+        }
         if (!zuzena) {
             return;
         }
@@ -47,7 +52,6 @@ public class LoginController {
         try {
             Langilea langilea = Langilea.login(izena, pasahitza);
 
-            // Gerenteak bakarrik sar daitezke ("rolak" taulan gerentearen rola "administratzailea" da)
             if (!langilea.getRola().equalsIgnoreCase("administratzailea")) {
                 erakutsi(lblErrorea, null, "App hau gerentearentzat bakarrik da. Sartu zure gerente-kontuarekin.");
                 return;

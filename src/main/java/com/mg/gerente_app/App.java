@@ -11,7 +11,6 @@ import java.io.IOException;
 public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        // Estilo gidako letra-motak kargatu (Fraunces izenburuetarako, Inter beste guztirako)
         Font.loadFont(App.class.getResourceAsStream("fonts/Fraunces_700Bold.ttf"), 16);
         Font.loadFont(App.class.getResourceAsStream("fonts/Fraunces_600SemiBold.ttf"), 16);
         Font.loadFont(App.class.getResourceAsStream("fonts/Inter_400Regular.ttf"), 16);

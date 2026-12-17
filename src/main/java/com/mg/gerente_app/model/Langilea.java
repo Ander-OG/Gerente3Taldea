@@ -17,7 +17,6 @@ public class Langilea {
     private boolean blokeatuta;
     private boolean tpvBaimena;   // true bada, TPVn login egin dezake
 
-    // Saioa hasi duen langilea (login egin ondoren gordetzen da)
     public static Langilea saiokoLangilea;
 
     private static final Gson gson = new Gson();
@@ -51,7 +50,6 @@ public class Langilea {
         return isAdministratzailea() ? 2 : 1;
     }
 
-    // POST api/auth/login
     public static Langilea login(String izena, String pasahitza) throws IOException, InterruptedException {
         JsonObject gorputza = new JsonObject();
         gorputza.addProperty("izena", izena);
@@ -63,7 +61,6 @@ public class Langilea {
         }
         int code = erantzuna.get("code").getAsInt();
 
-        // Estilo gida: errore-mezuak zer gertatu den eta nola konpondu esaten du
         if (code == 401) {
             throw new IOException("Izena edo pasahitza ez da zuzena. Begiratu eta saiatu berriro.");
         }
