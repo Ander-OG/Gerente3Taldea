@@ -14,6 +14,7 @@ import java.io.IOException;
 // Langile berria sortzeko edo dagoen bat editatzeko leihoa
 public class LangileaController {
     @FXML private Label lblIzenburua;
+    @FXML private TextField txtErabiltzailea;
     @FXML private TextField txtIzena;
     @FXML private TextField txtAbizenak;
     @FXML private ComboBox<String> cmbRola;
@@ -38,6 +39,7 @@ public class LangileaController {
             return;
         }
         lblIzenburua.setText("Langilea editatu");
+        txtErabiltzailea.setText(langilea.getErabiltzailea());
         txtIzena.setText(langilea.getIzena());
         txtAbizenak.setText(langilea.getAbizenak());
         cmbRola.setValue(langilea.isAdministratzailea() ? "Administratzailea" : "Langilea");
@@ -47,14 +49,19 @@ public class LangileaController {
 
     @FXML
     private void onGordeClick() {
+        String erabiltzailea = txtErabiltzailea.getText().trim();
         String izena = txtIzena.getText().trim();
         String abizenak = txtAbizenak.getText().trim();
         String pasahitza = txtPasahitza.getText();
         boolean administratzailea = cmbRola.getValue().equals("Administratzailea");
 
         // Front-eko balidazioa (APIak ere egiaztatzen du)
-        if (izena.isEmpty() || abizenak.isEmpty()) {
-            erroreaErakutsi("Idatzi izena eta abizenak.");
+        if (erabiltzailea.isEmpty() || izena.isEmpty() || abizenak.isEmpty()) {
+            erroreaErakutsi("Idatzi erabiltzailea, izena eta abizenak.");
+            return;
+        }
+        if (!Langilea.erabiltzaileaZuzena(erabiltzailea)) {
+            erroreaErakutsi("Erabiltzaileak 3-20 letra edo zenbaki izan behar ditu.");
             return;
         }
         boolean berria = (langilea == null);
@@ -67,8 +74,9 @@ public class LangileaController {
 
         try {
             if (berria) {
-                Langilea.sortu(izena, abizenak, administratzailea ? 2 : 1, pasahitza, chkTpv.isSelected());
+                Langilea.sortu(erabiltzailea, izena, abizenak, administratzailea ? 2 : 1, pasahitza, chkTpv.isSelected());
             } else {
+                langilea.setErabiltzailea(erabiltzailea);
                 langilea.setIzena(izena);
                 langilea.setAbizenak(abizenak);
                 langilea.setRola(administratzailea ? "administratzailea" : "langilea");

@@ -58,7 +58,8 @@ public class HasieraController {
 
     // Langile baten lerroa: izena | rola | egoera | TPV login | botoiak
     private HBox lerroaSortu(Langilea langilea) {
-        Label izena = new Label(langilea.getIzena() + " " + langilea.getAbizenak());
+        Label izena = new Label(langilea.getIzena() + " " + langilea.getAbizenak()
+                + " (@" + langilea.getErabiltzailea() + ")");
         izena.getStyleClass().add("etiketa");
         izena.setPrefWidth(240);
 

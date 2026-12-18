@@ -11,7 +11,7 @@ import java.net.http.HttpResponse;
 
 public class ApiZerbitzua {
     // Linux zerbitzariko APIa (Apache-k /api Kestrel-era bideratzen du). Lokalean: "http://localhost:5299/api"
-    private static final String URL = "http://192.168.20.2/api";
+    private static final String URL = "http://localhost:5299/api";
     private static final HttpClient bezeroa = HttpClient.newHttpClient();
     private static final Gson gson = new Gson();
 

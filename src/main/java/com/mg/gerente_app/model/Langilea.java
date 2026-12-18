@@ -11,6 +11,7 @@ import java.util.List;
 
 public class Langilea {
     private int id;
+    private String erabiltzailea;
     private String izena;
     private String abizenak;
     private String rola;          // "langilea" edo "administratzailea"
@@ -29,17 +30,24 @@ public class Langilea {
     }
 
     public int getId() { return id; }
+    public String getErabiltzailea() { return erabiltzailea; }
     public String getIzena() { return izena; }
     public String getAbizenak() { return abizenak; }
     public String getRola() { return rola; }
     public boolean isBlokeatuta() { return blokeatuta; }
     public boolean isTpvBaimena() { return tpvBaimena; }
 
+    public void setErabiltzailea(String erabiltzailea) { this.erabiltzailea = erabiltzailea; }
     public void setIzena(String izena) { this.izena = izena; }
     public void setAbizenak(String abizenak) { this.abizenak = abizenak; }
     public void setRola(String rola) { this.rola = rola; }
     public void setBlokeatuta(boolean blokeatuta) { this.blokeatuta = blokeatuta; }
     public void setTpvBaimena(boolean tpvBaimena) { this.tpvBaimena = tpvBaimena; }
+
+    // Erabiltzailearen araua (login-ean eta formularioan berdina): 3-20 letra edo zenbaki
+    public static boolean erabiltzaileaZuzena(String erabiltzailea) {
+        return erabiltzailea.matches("^[a-zA-Z0-9]{3,20}$");
+    }
 
     public boolean isAdministratzailea() {
         return "administratzailea".equalsIgnoreCase(rola);
@@ -50,9 +58,9 @@ public class Langilea {
         return isAdministratzailea() ? 2 : 1;
     }
 
-    public static Langilea login(String izena, String pasahitza) throws IOException, InterruptedException {
+    public static Langilea login(String erabiltzailea, String pasahitza) throws IOException, InterruptedException {
         JsonObject gorputza = new JsonObject();
-        gorputza.addProperty("izena", izena);
+        gorputza.addProperty("erabiltzailea", erabiltzailea);
         gorputza.addProperty("pasahitza", pasahitza);
 
         JsonObject erantzuna = ApiZerbitzua.post("/auth/login", gorputza.toString());
@@ -62,7 +70,7 @@ public class Langilea {
         int code = erantzuna.get("code").getAsInt();
 
         if (code == 401) {
-            throw new IOException("Izena edo pasahitza ez da zuzena. Begiratu eta saiatu berriro.");
+            throw new IOException("Erabiltzailea edo pasahitza ez da zuzena. Begiratu eta saiatu berriro.");
         }
         if (code == 403) {
             throw new IOException("Zure kontua blokeatuta dago. Hitz egin administratzailearekin.");
@@ -87,9 +95,10 @@ public class Langilea {
     }
 
     // POST api/langileak: langile berria sortu
-    public static void sortu(String izena, String abizenak, int rolId, String pasahitza, boolean tpvBaimena)
+    public static void sortu(String erabiltzailea, String izena, String abizenak, int rolId, String pasahitza, boolean tpvBaimena)
             throws IOException, InterruptedException {
         JsonObject gorputza = new JsonObject();
+        gorputza.addProperty("erabiltzailea", erabiltzailea);
         gorputza.addProperty("izena", izena);
         gorputza.addProperty("abizenak", abizenak);
         gorputza.addProperty("rolId", rolId);
@@ -104,6 +113,7 @@ public class Langilea {
     // pasahitzaBerria hutsik edo null bada, pasahitza ez da aldatzen.
     public void gorde(String pasahitzaBerria) throws IOException, InterruptedException {
         JsonObject gorputza = new JsonObject();
+        gorputza.addProperty("erabiltzailea", erabiltzailea);
         gorputza.addProperty("izena", izena);
         gorputza.addProperty("abizenak", abizenak);
         gorputza.addProperty("rolId", getRolId());

@@ -22,6 +22,11 @@
     <Label fx:id="lblIzenburua" styleClass="h2" text="Langile berria" />
 
     <VBox spacing="8.0">
+        <Label styleClass="etiketa" text="Erabiltzailea" />
+        <TextField fx:id="txtErabiltzailea" promptText="3-20 letra edo zenbaki" />
+    </VBox>
+
+    <VBox spacing="8.0">
         <Label styleClass="etiketa" text="Izena" />
         <TextField fx:id="txtIzena" />
     </VBox>

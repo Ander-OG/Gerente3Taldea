@@ -27,9 +27,9 @@
         </VBox>
 
         <VBox spacing="8.0">
-            <Label styleClass="etiketa" text="Izena" />
-            <TextField fx:id="txtIzena" promptText="Adib.: admin" />
-            <Label fx:id="lblIzenaErrorea" graphicTextGap="8.0" managed="false" styleClass="errore-testua" visible="false" wrapText="true">
+            <Label styleClass="etiketa" text="Erabiltzailea" />
+            <TextField fx:id="txtErabiltzailea" promptText="Adib.: admin" />
+            <Label fx:id="lblErabiltzaileaErrorea" graphicTextGap="8.0" managed="false" styleClass="errore-testua" visible="false" wrapText="true">
                 <graphic>
                     <SVGPath content="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12Z M12 8v4 M12 16h.01" styleClass="ikonoa" />
                 </graphic>

@@ -12,33 +12,33 @@ import java.io.IOException;
 import java.net.ConnectException;
 
 public class LoginController {
-    @FXML private TextField txtIzena;
+    @FXML private TextField txtErabiltzailea;
     @FXML private PasswordField txtPasahitza;
 
-    @FXML private Label lblIzenaErrorea;
+    @FXML private Label lblErabiltzaileaErrorea;
     @FXML private Label lblPasahitzaErrorea;
     @FXML private Label lblErrorea;
 
     @FXML
     private void onSartuClick(ActionEvent event) throws IOException {
-        String izena = txtIzena.getText().trim();
+        String erabiltzailea = txtErabiltzailea.getText().trim();
         String pasahitza = txtPasahitza.getText();
 
-        ezkutatu(lblIzenaErrorea, txtIzena);
+        ezkutatu(lblErabiltzaileaErrorea, txtErabiltzailea);
         ezkutatu(lblPasahitzaErrorea, txtPasahitza);
         ezkutatu(lblErrorea, null);
 
         boolean zuzena = true;
-        if (izena.isEmpty()) {
-            erakutsi(lblIzenaErrorea, txtIzena, "Idatzi zure izena.");
+        if (erabiltzailea.isEmpty()) {
+            erakutsi(lblErabiltzaileaErrorea, txtErabiltzailea, "Idatzi zure erabiltzailea.");
             zuzena = false;
         }
         if (pasahitza.isEmpty()) {
             erakutsi(lblPasahitzaErrorea, txtPasahitza, "Idatzi zure pasahitza.");
             zuzena = false;
         }
-        if (!izena.isEmpty() && !izena.matches("^[a-zA-Z0-9]{3,20}$")) {
-            erakutsi(lblIzenaErrorea, txtIzena, "Izenak 3-20 letra edo zenbaki izan behar ditu.");
+        if (!erabiltzailea.isEmpty() && !Langilea.erabiltzaileaZuzena(erabiltzailea)) {
+            erakutsi(lblErabiltzaileaErrorea, txtErabiltzailea, "Erabiltzaileak 3-20 letra edo zenbaki izan behar ditu.");
             zuzena = false;
         }
         if (!pasahitza.isEmpty() && pasahitza.length() > 50) {
@@ -50,7 +50,7 @@ public class LoginController {
         }
 
         try {
-            Langilea langilea = Langilea.login(izena, pasahitza);
+            Langilea langilea = Langilea.login(erabiltzailea, pasahitza);
 
             if (!langilea.getRola().equalsIgnoreCase("administratzailea")) {
                 erakutsi(lblErrorea, null, "App hau gerentearentzat bakarrik da. Sartu zure gerente-kontuarekin.");
